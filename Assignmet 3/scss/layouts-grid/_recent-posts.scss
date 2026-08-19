@@ -1,0 +1,229 @@
+@use "../abstracts/function" as f;
+@use "../abstracts/variables";
+
+.posts {
+    width: 60%;
+    max-width: f.rem(1000px);
+    margin: f.rem(40px) auto;
+
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: f.rem(20px);
+}
+
+.section-title {
+    margin: 0 0 f.rem(16px);
+
+    font-family: sans-serif;
+    font-size: f.rem(18px);
+    font-weight: 500;
+}
+
+.recent-posts {
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: f.rem(16px);
+    }
+}
+
+.recent-card {
+    display: grid;
+    grid-template-rows: auto auto;
+
+    &--featured {
+        grid-column: 1 / -1;
+    }
+
+    &__image {
+        width: 100%;
+        height: f.rem(150px);
+
+        display: block;
+
+        object-fit: cover;
+        border-radius: f.rem(8px);
+    }
+
+    &--featured {
+        .recent-card__image {
+            height: f.rem(250px);
+        }
+        position: relative;
+    }
+    &--featured__text {
+        position: absolute;
+        color: variables.$color-white;
+        bottom: f.rem(5px);
+        left: f.rem(8px);
+        font-size: f.rem(20px);
+    }
+
+    &__text {
+        margin-top: f.rem(8px);
+
+        display: grid;
+        gap: f.rem(4px);
+
+        font-family: sans-serif;
+        font-size: f.rem(13px);
+        line-height: 1.4;
+    }
+
+    &__text p {
+        margin: 0;
+    }
+}
+
+.popular-posts {
+    &__list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: f.rem(14px);
+    }
+}
+
+.popular-card {
+    display: grid;
+    grid-template-columns: f.rem(70px) 1fr;
+    align-items: start;
+    gap: f.rem(8px);
+
+    &__image {
+        width: f.rem(70px);
+        height: f.rem(60px);
+
+        object-fit: cover;
+        border-radius: f.rem(4px);
+    }
+
+    &__text {
+        margin: 0;
+
+        font-family: sans-serif;
+        font-size: f.rem(12px);
+        line-height: 1.4;
+    }
+}
+
+.footer {
+    width: 60%;
+    max-width: f.rem(1000px);
+    margin: f.rem(60px) auto f.rem(30px);
+
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: f.rem(30px);
+
+    font-family: sans-serif;
+
+    &__column {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: f.rem(8px);
+
+        h3 {
+            margin: 0 0 f.rem(8px);
+            font-size: f.rem(14px);
+        }
+
+        p,
+        a {
+            margin: 0;
+
+            color: variables.$color-gray;
+            font-size: f.rem(12px);
+            line-height: 1.5;
+        }
+
+        a:hover {
+            color: variables.$color-black;
+        }
+    }
+
+    &__form {
+        display: grid;
+        grid-template-columns: 1fr f.rem(40px);
+
+        input {
+            width: 100%;
+            min-width: 0;
+            height: f.rem(32px);
+
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        button {
+            width: f.rem(40px);
+            height: f.rem(32px);
+
+            border: 1px solid #ddd;
+            background-color: variables.$color-white;
+
+            cursor: pointer;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .posts {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+
+    .recent-posts {
+        &__grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .popular-posts {
+        order: 2;
+    }
+
+    .footer {
+        width: 90%;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .posts {
+        width: 90%;
+        margin: f.rem(30px) auto;
+    }
+
+    .recent-posts {
+        &__grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .recent-card {
+        &--featured {
+            grid-column: auto;
+        }
+
+        &__image,
+        &--featured .recent-card__image {
+            height: f.rem(200px);
+        }
+    }
+
+    .popular-card {
+        grid-template-columns: f.rem(80px) 1fr;
+
+        &__image {
+            width: f.rem(80px);
+            height: f.rem(65px);
+        }
+    }
+
+    .footer {
+        width: 90%;
+        grid-template-columns: 1fr;
+        gap: f.rem(24px);
+    }
+}

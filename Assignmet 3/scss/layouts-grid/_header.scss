@@ -1,0 +1,32 @@
+@use "../abstracts/variables";
+@use "../abstracts/function" as f;
+
+.header {
+    max-width: f.rem(1240px);
+    margin: 0 auto;
+    padding: f.rem(20px);
+
+    &__nav {
+        display: grid;
+        grid-template-columns: 2fr repeat(4, 1fr);
+        align-items: center;
+        justify-content: center;
+
+        &-logo {
+            justify-self: start;
+            font-size: f.rem(30px);
+            font-weight: 700;
+        }
+
+        &-link {
+            font-size: f.rem(16px);
+            font-family: sans-serif;
+            color: variables.$color-gray;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: variables.$color-black;
+            }
+        }
+    }
+}

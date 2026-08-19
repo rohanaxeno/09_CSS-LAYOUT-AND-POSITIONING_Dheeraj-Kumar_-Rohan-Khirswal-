@@ -1,0 +1,8 @@
+@use "./scss/base/reset";
+@use "./scss/abstracts/variables";
+@use "./scss/abstracts/mixins" as m;
+@use "./scss/base/typography";
+@use "./scss/abstracts/function";
+@use "./scss/layouts-grid/header";
+@use "./scss/layouts-grid/trending-post";
+@use "./scss/layouts-grid/recent-posts";

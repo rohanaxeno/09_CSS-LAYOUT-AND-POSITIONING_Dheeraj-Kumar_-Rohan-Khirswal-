@@ -1,0 +1,215 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+@use "../abstracts/function" as f;
+
+.card-section {
+    width: 55%;
+    height: 100%;
+    max-width: f.rem(1240px);
+    margin: 0 auto;
+    @include m.flex(row, center, center);
+    gap: f.rem(20px);
+}
+
+.card {
+    height: f.rem(400px);
+    background-color: v.$color-white;
+    flex: 1;
+    font-family: sans-serif;
+    @include m.flex(column, center, center);
+    gap: f.rem(20px);
+    box-shadow: f.rem(-10px) f.rem(10px) f.rem(3px) f.rem(2px)
+        v.$color-blue-secondary;
+
+    ul {
+        list-style: none;
+    }
+
+    &__content {
+        @include m.flex(row);
+        gap: f.rem(14px);
+    }
+
+    &__list,
+    &__checks {
+        @include m.flex(column, center, flex-start);
+        gap: f.rem(16px);
+    }
+
+    &__price {
+        width: f.rem(80px);
+        height: f.rem(80px);
+        border-radius: 50%;
+        background-color: v.$color-yellow;
+        font-size: f.rem(30px);
+        font-weight: 500;
+        @include m.flex(column, center, center);
+        color: v.$color-white;
+        border: 5px;
+        border-style: double;
+
+        sup {
+            font-size: f.rem(18px);
+        }
+    }
+
+    &__purple {
+        background-color: v.$color-purple;
+    }
+
+    &__green {
+        background-color: v.$color-green;
+    }
+
+    &__title {
+        @include m.flex(row, center, center);
+        gap: f.rem(10px);
+        font-family: sans-serif;
+        font-weight: 500;
+        font-size: f.rem(24px);
+    }
+
+    &__title::before,
+    &__title::after {
+        content: "";
+        width: f.rem(70px);
+        height: 1px;
+        background-color: v.$color-black;
+    }
+
+    .card__title-yellow::before,
+    .card__title-yellow::after {
+        background-color: v.$color-yellow;
+    }
+
+    .card__title-purple::before,
+    .card__title-purple::after {
+        background-color: v.$color-purple;
+    }
+
+    .card__title-green::before,
+    .card__title-green::after {
+        background-color: v.$color-green;
+    }
+
+    &__checks {
+        color: v.$color-red;
+        font-size: f.rem(16px);
+
+        &-tick {
+            color: v.$color-green;
+        }
+    }
+
+    &__button1 {
+        border-color: v.$color-yellow;
+        color: v.$color-yellow;
+        &:hover {
+            background-color: v.$color-yellow;
+            color: v.$color-white;
+        }
+    }
+
+    &__button2 {
+        border-color: v.$color-purple;
+        color: v.$color-white;
+        background-color: v.$color-purple;
+        &:hover {
+            background-color: v.$color-white;
+            color: v.$color-purple;
+        }
+    }
+
+    &__button3 {
+        border-color: v.$color-green;
+        color: v.$color-green;
+
+        &:hover {
+            background-color: v.$color-green;
+            color: v.$color-white;
+        }
+    }
+}
+
+#purple__card {
+    position: relative;
+}
+
+.card__ribbon {
+    position: absolute;
+    top: f.rem(18px);
+    left: f.rem(-33px);
+
+    width: f.rem(130px);
+    padding: f.rem(7px) 0;
+
+    background-color: v.$color-purple;
+    color: v.$color-white;
+    border-top-right-radius: f.rem(40px);
+    border-top-left-radius: f.rem(40px);
+    text-align: center;
+    font-family: sans-serif;
+    font-size: f.rem(12px);
+    font-weight: 500;
+
+    transform: rotate(-45deg);
+    z-index: 2;
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-style: solid;
+    }
+
+    &::before {
+        left: 0;
+        bottom: f.rem(-6px);
+        border-width: f.rem(10px) f.rem(10px) 0 0;
+        border-color: #6b3bb5 transparent transparent transparent;
+    }
+
+    &::after {
+        right: 0;
+        bottom: f.rem(-6px);
+        border-width: f.rem(6px) 0 0 f.rem(6px);
+        border-color: #6b3bb5 transparent transparent transparent;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-section {
+        width: 40%;
+        height: auto;
+        flex-direction: column;
+        gap: f.rem(20px);
+        padding: f.rem(30px) 0;
+    }
+
+    .card {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-section {
+        width: 60%;
+        gap: f.rem(20px);
+    }
+
+    .card {
+        height: f.rem(400px);
+    }
+
+    .card__title::before,
+    .card__title::after {
+        width: f.rem(50px);
+    }
+
+    .card__content {
+        gap: f.rem(10px);
+    }
+}

@@ -1,0 +1,177 @@
+@use "../abstracts/variables" as v;
+@use "../abstracts/function" as f;
+
+.card-stack {
+    position: relative;
+
+    width: f.rem(400px);
+    height: f.rem(400px);
+}
+
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: f.rem(240px);
+    background-color: v.$color-white;
+    border-radius: f.rem(8px);
+    overflow: hidden;
+    box-shadow: 0 f.rem(30px) f.rem(40px) v.$color-gray;
+    cursor: pointer;
+    transform-origin: center;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    &__image {
+        width: 100%;
+        height: f.rem(200px);
+        object-fit: cover;
+    }
+
+    &__content {
+        padding: f.rem(20px);
+    }
+
+    &__title {
+        margin-bottom: f.rem(12px);
+        font-family: sans-serif;
+        font-size: f.rem(16px);
+        font-weight: 700;
+    }
+
+    &__description {
+        font-family: sans-serif;
+        font-size: f.rem(14px);
+        line-height: 1.4;
+
+        color: v.$color-gray;
+    }
+
+    &:nth-child(1) {
+        z-index: 5;
+
+        transform: translate(-50%, -50%) translate(f.rem(40px), f.rem(40px));
+    }
+
+    &:nth-child(2) {
+        z-index: 4;
+
+        transform: translate(-50%, -50%) translate(f.rem(20px), f.rem(20px));
+    }
+
+    &:nth-child(3) {
+        z-index: 3;
+
+        transform: translate(-50%, -50%) translate(0, 0);
+    }
+
+    &:nth-child(4) {
+        z-index: 2;
+
+        transform: translate(-50%, -50%) translate(f.rem(-20px), f.rem(-20px));
+    }
+
+    &:nth-child(5) {
+        z-index: 1;
+
+        transform: translate(-50%, -50%) translate(f.rem(-40px), f.rem(-40px));
+    }
+
+    &--active {
+        z-index: 10;
+
+        transform: translate(-50%, -50%) translate(f.rem(10px), f.rem(10px))
+            scale(1.05);
+
+        box-shadow: 0 f.rem(20px) f.rem(45px) rgba(0, 0, 0, 0.35);
+    }
+}
+
+@media (max-width: 768px) {
+    .card-stack {
+        width: f.rem(250px);
+        height: f.rem(400px);
+    }
+
+    .card {
+        width: f.rem(220px);
+        height: f.rem(360px);
+
+        &__image {
+            height: f.rem(180px);
+        }
+
+        &__content {
+            padding: f.rem(16px);
+        }
+
+        &__title {
+            font-size: f.rem(15px);
+        }
+
+        &__description {
+            font-size: f.rem(13px);
+        }
+
+        &:nth-child(1) {
+            transform: translate(-50%, -50%) translate(f.rem(32px), f.rem(32px));
+        }
+
+        &:nth-child(2) {
+            transform: translate(-50%, -50%) translate(f.rem(16px), f.rem(16px));
+        }
+
+        &:nth-child(3) {
+            transform: translate(-50%, -50%) translate(0, 0);
+        }
+
+        &:nth-child(4) {
+            transform: translate(-50%, -50%)
+                translate(f.rem(-16px), f.rem(-16px));
+        }
+
+        &:nth-child(5) {
+            transform: translate(-50%, -50%)
+                translate(f.rem(-32px), f.rem(-32px));
+        }
+
+        &--active {
+            transform: translate(-50%, -50%) translate(f.rem(8px), f.rem(8px))
+                scale(1.05);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .card-stack {
+        width: f.rem(230px);
+        height: f.rem(380px);
+    }
+
+    .card {
+        width: f.rem(205px);
+        height: f.rem(350px);
+
+        &__image {
+            height: f.rem(165px);
+        }
+
+        &__content {
+            padding: f.rem(14px);
+        }
+
+        &__title {
+            font-size: f.rem(14px);
+        }
+
+        &__description {
+            font-size: f.rem(12px);
+        }
+
+        &--active {
+            transform: translate(-50%, -50%) translate(f.rem(6px), f.rem(6px))
+                scale(1.04);
+        }
+    }
+}
